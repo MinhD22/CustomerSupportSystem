@@ -12,5 +12,16 @@ services:
       - sqlserver_data:/var/opt/mssql
     restart: unless-stopped
 
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: customer-support-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: supportuser
+      RABBITMQ_DEFAULT_PASS: supportpass123
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    restart: unless-stopped
+
 volumes:
   sqlserver_data:
